@@ -1,0 +1,84 @@
+<Window x:Class="CtyPlan2.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="CtyPlan2 - City Planner" Height="800" Width="1400">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="260"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="140"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Column="0" Margin="8" VerticalAlignment="Top">
+            <TextBlock FontWeight="Bold" FontSize="16" Text="Tools"/>
+            <ComboBox x:Name="ToolCombo" Margin="0,8,0,0" SelectedIndex="0">
+                <ComboBoxItem>Place Building</ComboBoxItem>
+                <ComboBoxItem>Road</ComboBoxItem>
+                <ComboBoxItem>Rail</ComboBoxItem>
+                <ComboBoxItem>Tunnel (Road)</ComboBoxItem>
+                <ComboBoxItem>Tunnel (Rail)</ComboBoxItem>
+                <ComboBoxItem>Bridge (Road)</ComboBoxItem>
+                <ComboBoxItem>Bridge (Rail)</ComboBoxItem>
+                <ComboBoxItem>River</ComboBoxItem>
+                <ComboBoxItem>Park</ComboBoxItem>
+            </ComboBox>
+
+            <TextBlock Margin="0,10,0,0">Building Type</TextBlock>
+            <ComboBox x:Name="TypeCombo" SelectedIndex="0">
+                <ComboBoxItem>Living</ComboBoxItem>
+                <ComboBoxItem>Commercial</ComboBoxItem>
+                <ComboBoxItem>Industry</ComboBoxItem>
+            </ComboBox>
+
+            <TextBlock Margin="0,10,0,0">Form</TextBlock>
+            <ComboBox x:Name="FormCombo" SelectedIndex="0">
+                <ComboBoxItem>Rectangle</ComboBoxItem>
+                <ComboBoxItem>LShape</ComboBoxItem>
+                <ComboBoxItem>Circle</ComboBoxItem>
+            </ComboBox>
+
+            <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                <TextBlock Width="60">Width</TextBlock>
+                <TextBox x:Name="InputWidth" Text="2" Width="60"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                <TextBlock Width="60">Depth</TextBlock>
+                <TextBox x:Name="InputDepth" Text="2" Width="60"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                <TextBlock Width="60">Floors</TextBlock>
+                <TextBox x:Name="InputFloors" Text="3" Width="60"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                <Button x:Name="UndoBtn" Content="↶ Undo" Click="UndoBtn_Click" Width="60"/>
+                <Button x:Name="RedoBtn" Content="↷ Redo" Click="RedoBtn_Click" Width="60" Margin="4,0,0,0"/>
+            </StackPanel>
+
+            <Button x:Name="SaveBtn" Content="Save Map" Margin="0,6,0,0" Click="SaveBtn_Click"/>
+            <Button x:Name="LoadBtn" Content="Load Map" Margin="0,4,0,0" Click="LoadBtn_Click"/>
+            <Button x:Name="ClearBtn" Content="Clear All" Margin="0,4,0,0" Click="ClearBtn_Click"/>
+
+            <TextBlock Margin="0,18,0,0" FontWeight="Bold">Info</TextBlock>
+            <TextBlock Text="Click building to drag. Click tiles to place." TextWrapping="Wrap" Margin="0,6,0,0" FontSize="10"/>
+            <TextBlock Margin="0,8,0,0" FontSize="10">Isometric 2.5D view</TextBlock>
+        </StackPanel>
+
+        <Border Grid.Column="1" BorderBrush="LightGray" BorderThickness="1" Margin="8">
+            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                <Canvas x:Name="MainCanvas" Background="#FF1E1E1E" Width="2000" Height="1400" MouseLeftButtonDown="MainCanvas_MouseLeftButtonDown"/>
+            </ScrollViewer>
+        </Border>
+
+        <StackPanel Grid.Column="2" Margin="8" VerticalAlignment="Top">
+            <TextBlock FontWeight="Bold" FontSize="14" Text="View Mode" TextAlignment="Center"/>
+            <Button x:Name="NormalViewBtn" Content="Normal" Click="NormalViewBtn_Click" Margin="0,8,0,0" Padding="8,4" Background="#FF4CAF50"/>
+            <Button x:Name="GroundViewBtn" Content="Ground" Click="GroundViewBtn_Click" Margin="0,4,0,0" Padding="8,4"/>
+            <Button x:Name="BridgeViewBtn" Content="Bridge" Click="BridgeViewBtn_Click" Margin="0,4,0,0" Padding="8,4"/>
+            <Button x:Name="TunnelViewBtn" Content="Tunnel" Click="TunnelViewBtn_Click" Margin="0,4,0,0" Padding="8,4"/>
+
+            <TextBlock Margin="0,16,0,0" FontWeight="Bold" FontSize="12" Text="View Info"/>
+            <TextBlock x:Name="ViewInfoText" Margin="0,8,0,0" FontSize="10" TextWrapping="Wrap" Text="Normal: All elements visible"/>
+        </StackPanel>
+    </Grid>
+</Window>
